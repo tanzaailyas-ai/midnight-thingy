@@ -1,0 +1,630 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Midnight Observatory | 2027</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap');
+
+:root {
+  --silver:#dce8f5;
+  --gold:#ddc797;
+  --muted:#8193aa;
+}
+
+* {box-sizing:border-box;}
+
+body {
+  margin:0;
+  color:var(--silver);
+  background:#061020;
+  font-family:'DM Mono',monospace;
+  overflow-x:hidden;
+}
+
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  background:
+    radial-gradient(ellipse at 18% 30%,#183c5b99,transparent 45%),
+    radial-gradient(ellipse at 82% 65%,#26345e77,transparent 45%),
+    radial-gradient(ellipse at 50% 100%,#163e5588,transparent 48%),
+    linear-gradient(145deg,#050b18,#0a1b32 55%,#071020);
+}
+
+header {
+  padding:23px 6%;
+  display:flex;
+  justify-content:space-between;
+  border-bottom:1px solid #ffffff18;
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:3px;
+}
+
+.brand {color:var(--silver);}
+
+main {
+  max-width:1150px;
+  margin:auto;
+  padding:65px 25px 0;
+}
+
+.hero {text-align:center;}
+
+.eyebrow {
+  color:var(--gold);
+  font-size:9px;
+  letter-spacing:5px;
+}
+
+h1 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(76px,13vw,130px);
+  line-height:.95;
+  font-weight:300;
+  letter-spacing:8px;
+  margin:20px 0 13px;
+  text-shadow:0 0 45px #9fc7ff35;
+}
+
+.tagline {
+  color:#9aabc1;
+  font-size:10px;
+  letter-spacing:3px;
+}
+
+.countdown {
+  display:flex;
+  justify-content:center;
+  gap:35px;
+  margin:38px 0 60px;
+}
+
+.unit {text-align:center;}
+
+.unit strong {
+  display:block;
+  font-size:25px;
+  font-weight:300;
+  color:#e1ebf7;
+}
+
+.unit span {
+  font-size:8px;
+  color:var(--muted);
+  letter-spacing:2px;
+}
+
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  border-bottom:1px solid #ffffff20;
+  padding:14px 0;
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:2px;
+}
+
+#sky {
+  width:100%;
+  height:470px;
+  display:block;
+  cursor:crosshair;
+  touch-action:pan-y;
+}
+
+.controls {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:9px;
+  margin:18px 0 30px;
+}
+
+button {
+  font-family:inherit;
+  font-size:9px;
+  letter-spacing:1px;
+  color:#afc2d8;
+  background:#0d1b2c;
+  border:1px solid #718ba344;
+  padding:12px 16px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+button:hover,button.active {
+  color:var(--gold);
+  border-color:var(--gold);
+  background:#1b2b40;
+}
+
+.info {
+  max-width:650px;
+  min-height:125px;
+  margin:auto;
+  padding:25px;
+  background:linear-gradient(120deg,#14253bcc,#0b1729dd);
+  border:1px solid #b3c8e01f;
+  text-align:center;
+  backdrop-filter:blur(8px);
+}
+
+.info h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:30px;
+  font-weight:400;
+  color:var(--gold);
+  margin:0 0 10px;
+}
+
+.info p {
+  color:#a0b0c4;
+  font-size:10px;
+  line-height:2;
+  margin:0;
+}
+
+.hint {
+  text-align:center;
+  color:#71839b;
+  font-size:8px;
+  letter-spacing:2px;
+  margin:20px 0 75px;
+}
+
+.closing {
+  text-align:center;
+  padding:75px 15px 85px;
+  border-top:1px solid #ffffff20;
+}
+
+.closing .date {
+  color:var(--gold);
+  font-size:9px;
+  letter-spacing:4px;
+}
+
+.closing h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(39px,7vw,65px);
+  font-weight:300;
+  margin:25px 0 10px;
+}
+
+.closing p {
+  font-size:9px;
+  color:var(--muted);
+  letter-spacing:3px;
+}
+
+footer {
+  text-align:center;
+  padding:22px;
+  border-top:1px solid #ffffff15;
+  color:#64758a;
+  font-size:8px;
+  letter-spacing:2px;
+}
+
+@media(max-width:600px) {
+  main {padding:45px 15px 0;}
+  #sky {height:350px;}
+  .countdown {gap:19px;margin-bottom:45px;}
+  .unit strong {font-size:20px;}
+  header {font-size:7px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <span class="brand">MIDNIGHT OBSERVATORY</span>
+  <span>CELESTIAL ATLAS · 001</span>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="eyebrow">A NEW YEAR, A NEW ORBIT</div>
+  <h1>00:00</h1>
+  <div class="tagline">SOMEWHERE BETWEEN TWO YEARS</div>
+
+  <div class="countdown" id="countdown">
+    <div class="unit"><strong id="days">00</strong><span>DAYS</span></div>
+    <div class="unit"><strong id="hours">00</strong><span>HOURS</span></div>
+    <div class="unit"><strong id="minutes">00</strong><span>MINUTES</span></div>
+    <div class="unit"><strong id="seconds">00</strong><span>SECONDS</span></div>
+  </div>
+</section>
+
+<div class="section-heading">
+  <span>THE NIGHT SKY</span>
+  <span id="mapLabel">OBSERVATION 01</span>
+</div>
+
+<canvas id="sky"></canvas>
+
+<div class="controls">
+  <button class="active" data-map="orion">ORION</button>
+  <button data-map="cassiopeia">CASSIOPEIA</button>
+  <button data-map="ursa">URSA MAJOR</button>
+  <button data-map="2027">THE YEAR AHEAD · 2027</button>
+  <button id="reset">RESET SKY</button>
+</div>
+
+<div class="info">
+  <h2 id="infoTitle">Orion</h2>
+  <p id="infoText">The hunter of the night sky. Select a glowing star to discover its story.</p>
+</div>
+
+<div class="hint">
+  MOVE THROUGH THE STARS · CLICK TO EXPLORE
+</div>
+
+<section class="closing">
+  <div class="date">31 DECEMBER 2026 — 01 JANUARY 2027</div>
+  <h2>Happy New Year, Kavish 💗</h2>
+  <p>A NEW ORBIT BEGINS.</p>
+</section>
+
+</main>
+
+<footer>END OF OBSERVATION · 2026—2027</footer>
+
+<script>
+const canvas=document.getElementById('sky');
+const ctx=canvas.getContext('2d');
+
+let W,H;
+let backgroundStars=[];
+let particles=[];
+let mouse={x:-1000,y:-1000};
+let activeMap='orion';
+
+const maps={
+  orion:{
+    title:'Orion',
+    description:'The hunter of the night sky. One of the most recognisable constellations, famous for its three bright belt stars.',
+    points:[
+      [.22,.18,'Betelgeuse','A red supergiant, one of the largest stars visible to the naked eye.'],
+      [.73,.17,'Bellatrix','A blue-white giant marking Orion’s shoulder.'],
+      [.32,.44,'Alnitak','One of the three stars of Orion’s belt.'],
+      [.51,.43,'Alnilam','The central star of Orion’s famous belt.'],
+      [.69,.45,'Mintaka','The westernmost star of Orion’s belt.'],
+      [.39,.77,'Saiph','A blue supergiant marking one of Orion’s legs.'],
+      [.68,.77,'Rigel','A brilliant blue supergiant and one of Orion’s brightest stars.']
+    ],
+    edges:[[0,2],[1,4],[2,3],[3,4],[2,5],[4,6],[5,6]]
+  },
+
+  cassiopeia:{
+    title:'Cassiopeia',
+    description:'Named after a queen in Greek mythology, Cassiopeia is famous for its beautiful W-shaped star pattern.',
+    points:[
+      [.13,.38,'Caph','A bright star at one end of Cassiopeia.'],
+      [.32,.65,'Schedar','An orange giant in the constellation.'],
+      [.49,.30,'Gamma Cassiopeiae','A variable star surrounded by a disc of gas.'],
+      [.68,.65,'Ruchbah','A blue-white star in the W formation.'],
+      [.87,.38,'Segin','The star at the eastern end of the constellation.']
+    ],
+    edges:[[0,1],[1,2],[2,3],[3,4]]
+  },
+
+  ursa:{
+    title:'Ursa Major',
+    description:'The Great Bear. Its seven brightest stars form the famous Big Dipper, a pattern used by navigators for centuries.',
+    points:[
+      [.19,.31,'Dubhe','A pointer star that helps locate Polaris, the North Star.'],
+      [.37,.24,'Merak','Together with Dubhe, points towards Polaris.'],
+      [.53,.42,'Phecda','One of the stars forming the Big Dipper’s bowl.'],
+      [.38,.62,'Megrez','Connects the bowl to the handle.'],
+      [.59,.72,'Alioth','The brightest star in Ursa Major.'],
+      [.78,.62,'Mizar','A famous multiple-star system.'],
+      [.89,.41,'Alkaid','Marks the end of the Big Dipper’s handle.']
+    ],
+    edges:[[0,1],[1,2],[2,3],[3,0],[3,4],[4,5],[5,6]]
+  },
+
+  '2027':{
+    title:'The 2027 Formation',
+    description:'An original celestial formation created for the year ahead. Not an official constellation — just our own little pattern in the stars.',
+    points:[],
+    edges:[]
+  }
+};
+
+function makeDigits(){
+
+  const digitPaths=[
+    [[0,0],[1,0],[2,0],[2,1],[2,2],[1,2],[0,2],[0,3],[0,4],[0,5],[1,5],[2,5]],
+    [[0,0],[1,0],[2,0],[2,1],[2,2],[2,3],[2,4],[2,5],[1,5],[0,5],[0,4],[0,3],[0,2],[0,1],[0,0]],
+    [[0,0],[1,0],[2,0],[2,1],[2,2],[1,2],[0,2],[0,3],[0,4],[0,5],[1,5],[2,5]],
+    [[0,0],[1,0],[2,0],[2,1],[1.7,2],[1.4,3],[1.1,4],[.8,5]]
+  ];
+
+  const points=[];
+  const edges=[];
+
+  const cellX=.075;
+  const cellY=.105;
+  const gap=1.15;
+  const totalWidth=(4*2+3*gap)*cellX;
+  const startX=(1-totalWidth)/2;
+  const startY=.23;
+
+  digitPaths.forEach((path,index)=>{
+
+    const offset=points.length;
+
+    path.forEach(([x,y])=>{
+      const px=startX+(index*(2+gap)+x)*cellX;
+      const py=startY+y*cellY;
+
+      points.push([
+        px,py,
+        '2027',
+        'A new year. A new orbit. A universe of possibilities.'
+      ]);
+    });
+
+    for(let i=0;i<path.length-1;i++){
+      edges.push([offset+i,offset+i+1]);
+    }
+  });
+
+  maps['2027'].edges=edges;
+  return points;
+}
+
+maps['2027'].points=makeDigits();
+
+function getPoints(){
+  return maps[activeMap].points.map(p=>({
+    x:p[0]*W,
+    y:p[1]*H,
+    name:p[2],
+    detail:p[3]
+  }));
+}
+
+function makeParticles(){
+  particles=[];
+
+  getPoints().forEach((p,i)=>{
+    particles.push({
+      x:Math.random()*W,
+      y:Math.random()*H,
+      tx:p.x,
+      ty:p.y,
+      name:p.name,
+      detail:p.detail,
+      phase:i*.7
+    });
+  });
+}
+
+function resize(){
+  const rect=canvas.getBoundingClientRect();
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+
+  W=rect.width;
+  H=rect.height;
+
+  canvas.width=W*dpr;
+  canvas.height=H*dpr;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+
+  backgroundStars=Array.from({length:260},()=>({
+    x:Math.random()*W,
+    y:Math.random()*H,
+    size:Math.random()*1.5+.2,
+    alpha:Math.random()*.6+.15,
+    phase:Math.random()*6.28,
+    speed:Math.random()*.0015+.0003
+  }));
+
+  makeParticles();
+}
+
+function setMap(name){
+  activeMap=name;
+
+  document.querySelectorAll('[data-map]').forEach(b=>{
+    b.classList.toggle('active',b.dataset.map===name);
+  });
+
+  document.getElementById('mapLabel').textContent=
+    name==='2027'
+    ?'SPECIAL EDITION · 2027'
+    :'OBSERVATION 0'+(Object.keys(maps).indexOf(name)+1);
+
+  document.getElementById('infoTitle').textContent=maps[name].title;
+  document.getElementById('infoText').textContent=maps[name].description;
+
+  makeParticles();
+}
+
+const showSequence = ['orion','cassiopeia','ursa','2027'];
+let sequenceTimer = null;
+let sequenceIndex = 0;
+
+function stopSequence(){
+  if(sequenceTimer !== null){
+    clearTimeout(sequenceTimer);
+    sequenceTimer = null;
+  }
+}
+
+function playSequence(){
+  stopSequence();
+  sequenceIndex = 0;
+  setMap(showSequence[sequenceIndex]);
+
+  function showNext(){
+    if(sequenceIndex >= showSequence.length - 1){
+      sequenceTimer = null;
+      return;
+    }
+
+    sequenceIndex++;
+    setMap(showSequence[sequenceIndex]);
+    sequenceTimer = setTimeout(showNext, 5000);
+  }
+
+  sequenceTimer = setTimeout(showNext, 5000);
+}
+
+document.querySelectorAll('[data-map]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    stopSequence();
+    setMap(b.dataset.map);
+  });
+});
+
+document.getElementById('reset').addEventListener('click',()=>{
+  mouse={x:-1000,y:-1000};
+  playSequence();
+});
+
+canvas.addEventListener('pointermove',e=>{
+  const r=canvas.getBoundingClientRect();
+  mouse={x:e.clientX-r.left,y:e.clientY-r.top};
+});
+
+canvas.addEventListener('pointerleave',()=>{
+  mouse={x:-1000,y:-1000};
+});
+
+canvas.addEventListener('click',e=>{
+  const r=canvas.getBoundingClientRect();
+  const x=e.clientX-r.left;
+  const y=e.clientY-r.top;
+
+  let nearest=null;
+  let min=32;
+
+  getPoints().forEach(p=>{
+    const d=Math.hypot(x-p.x,y-p.y);
+    if(d<min){
+      min=d;
+      nearest=p;
+    }
+  });
+
+  if(nearest){
+    document.getElementById('infoTitle').textContent=nearest.name;
+    document.getElementById('infoText').textContent=nearest.detail;
+  }
+});
+
+function animate(time){
+  ctx.clearRect(0,0,W,H);
+
+  backgroundStars.forEach(s=>{
+    s.phase+=s.speed*16;
+
+    const alpha=s.alpha*(.7+.3*Math.sin(s.phase));
+    const d=Math.hypot(mouse.x-s.x,mouse.y-s.y);
+    const glow=d<110?1-d/110:0;
+
+    ctx.beginPath();
+    ctx.arc(s.x,s.y,s.size+glow*1.4,0,Math.PI*2);
+    ctx.fillStyle=`rgba(194,218,247,${Math.min(1,alpha+glow*.5)})`;
+    ctx.fill();
+
+    if(glow>.2){
+      ctx.beginPath();
+      ctx.arc(s.x,s.y,4+glow*12,0,Math.PI*2);
+      ctx.fillStyle=`rgba(150,193,240,${glow*.07})`;
+      ctx.fill();
+    }
+  });
+
+  particles.forEach(p=>{
+    p.x+=(p.tx-p.x)*.045;
+    p.y+=(p.ty-p.y)*.045;
+  });
+
+  const pts=particles;
+
+  maps[activeMap].edges.forEach(([a,b])=>{
+    if(!pts[a]||!pts[b]) return;
+
+    ctx.beginPath();
+    ctx.moveTo(pts[a].x,pts[a].y);
+    ctx.lineTo(pts[b].x,pts[b].y);
+
+    ctx.strokeStyle=activeMap==='2027'
+      ?'rgba(221,199,151,.72)'
+      :'rgba(160,197,235,.48)';
+
+    ctx.lineWidth=activeMap==='2027'?1.6:1;
+    ctx.stroke();
+  });
+
+  pts.forEach((p,i)=>{
+    const d=Math.hypot(mouse.x-p.x,mouse.y-p.y);
+    const near=d<24;
+    const pulse=1+Math.sin(time*.002+i)*.13;
+
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,(near?4.8:3.2)*pulse,0,Math.PI*2);
+
+    ctx.fillStyle=activeMap==='2027'?'#f0dcae':'#d9e9fa';
+    ctx.shadowBlur=near?25:16;
+    ctx.shadowColor=activeMap==='2027'?'#e1c58d':'#a8ccff';
+    ctx.fill();
+    ctx.shadowBlur=0;
+
+    if(near && activeMap!=='2027'){
+      ctx.font='10px DM Mono';
+      ctx.fillStyle='#e0e9f5';
+      ctx.fillText(p.name,p.x+10,p.y-10);
+    }
+  });
+
+  requestAnimationFrame(animate);
+}
+
+window.addEventListener('resize',resize);
+resize();
+requestAnimationFrame(animate);
+playSequence();
+
+function updateCountdown(){
+  const target=new Date('2027-01-01T00:00:00+05:30').getTime();
+  const diff=target-Date.now();
+
+  if(diff<=0){
+    document.getElementById('countdown').innerHTML=
+      '<div class="eyebrow">WELCOME TO 2027</div>';
+    return;
+  }
+
+  const values=[
+    Math.floor(diff/86400000),
+    Math.floor(diff%86400000/3600000),
+    Math.floor(diff%3600000/60000),
+    Math.floor(diff%60000/1000)
+  ];
+
+  ['days','hours','minutes','seconds'].forEach((id,i)=>{
+    document.getElementById(id).textContent=
+      String(values[i]).padStart(2,'0');
+  });
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+</script>
+
+</body>
+</html>
